@@ -1,0 +1,103 @@
+/* Tailwind is used only by the shadcn primitives in components/ui. Custom UI uses SCSS modules. */
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Retro arcade theme: cream "paper", ink outlines, hard offset pixel shadows, square corners.
+ * The shadcn variable names are kept, so primitives and SCSS modules share one palette.
+ */
+:root {
+  /* arcade palette */
+  --arcade-cream: #f5eedc;
+  --arcade-cream-soft: #ede4cd;
+  --arcade-ink: #1a1a1e;
+  --arcade-red: #ff2e4c;
+  --arcade-red-deep: #c81e38;
+  --arcade-yellow: #ffd93d;
+  --arcade-green: #9eff4a;
+  --arcade-green-deep: #3a8d0b;
+  --arcade-blue: #2e7bff;
+  --arcade-purple: #b046ff;
+  --arcade-gray: #888a96;
+
+  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --font-score: 'VT323', ui-monospace, monospace;
+  --font-body: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-code: 'Geist Mono', ui-monospace, monospace;
+
+  --shadow-pixel-sm: 2px 2px 0 0 var(--arcade-ink);
+  --shadow-pixel: 4px 4px 0 0 var(--arcade-ink);
+  --shadow-pixel-lg: 6px 6px 0 0 var(--arcade-ink);
+
+  /* shadcn tokens mapped onto the palette */
+  --radius: 0rem;
+  --background: var(--arcade-cream);
+  --foreground: var(--arcade-ink);
+  --card: var(--arcade-cream-soft);
+  --card-foreground: var(--arcade-ink);
+  --primary: var(--arcade-red);
+  --primary-foreground: var(--arcade-cream);
+  --secondary: var(--arcade-cream);
+  --secondary-foreground: var(--arcade-ink);
+  --muted: color-mix(in srgb, var(--arcade-ink) 6%, var(--arcade-cream));
+  --muted-foreground: color-mix(in srgb, var(--arcade-ink) 62%, var(--arcade-cream));
+  --accent: var(--arcade-yellow);
+  --accent-foreground: var(--arcade-ink);
+  --destructive: var(--arcade-red-deep);
+  --success: var(--arcade-green-deep);
+  --warning: #dba51e;
+  --border: var(--arcade-ink);
+  --input: var(--arcade-ink);
+  --ring: var(--arcade-blue);
+  --highlight: var(--arcade-yellow);
+}
+
+@theme inline {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--arcade-ink);
+  --color-cream: var(--arcade-cream);
+  --font-pixel: var(--font-pixel);
+  --shadow-pixel-sm: var(--shadow-pixel-sm);
+  --shadow-pixel: var(--shadow-pixel);
+  --shadow-pixel-lg: var(--shadow-pixel-lg);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+  ::selection { background: var(--arcade-yellow); color: var(--arcade-ink); }
+}
+
+/* Faint CRT scanlines over the whole page. */
+body::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  mix-blend-mode: multiply;
+  background-image: repeating-linear-gradient(0deg, #0000000a 0 1px, transparent 1px 3px);
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@ra/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsup",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@langchain/classic": "^1.0.65",
+    "@langchain/core": "^1.5.4",
+    "@langchain/langgraph": "^1.7.8",
+    "@langchain/openai": "^1.8.7",
+    "@langchain/textsplitters": "^1.0.2",
+    "hono": "^5.0.0",
+    "mammoth": "^1.13.1",
+    "unpdf": "^3.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  }
+}

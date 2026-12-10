@@ -1,0 +1,141 @@
+@use '../styles/tokens' as *;
+
+.panel { display: flex; flex-direction: column; gap: space(8); }
+
+.label {
+  @include pixel-label(10px);
+  color: $red;
+  margin-bottom: space(3);
+}
+
+.empty {
+  @include card;
+  padding: space(8);
+  text-align: center;
+  display: grid;
+  gap: space(4);
+  justify-items: center;
+}
+
+.gameOver { @include pixel-label(16px); color: $red; }
+
+.progress {
+  @include card;
+  list-style: none;
+  margin: 0;
+  padding: space(4) space(5);
+  display: grid;
+  gap: space(2);
+  font-family: $mono;
+  font-size: 0.85rem;
+
+  li { display: flex; align-items: center; gap: space(2); color: $muted-fg; }
+  li svg { width: 16px; height: 16px; }
+  li small { margin-left: auto; font-size: 0.72rem; }
+  li[data-status='done'] { color: $fg; svg { color: $success; } }
+  li[data-status='failed'] svg { color: $danger; }
+  li[data-status='pending'] svg { color: $red; }
+}
+
+.progressHead {
+  @include pixel-label(9px);
+  color: $fg !important;
+  margin-bottom: space(1);
+}
+
+.summary {
+  @include card;
+  box-shadow: $shadow-lg;
+  border-width: 3px;
+  padding: space(6);
+  > p { color: $muted-fg; line-height: 1.65; }
+}
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: space(5);
+  padding-bottom: space(5);
+  margin-bottom: space(5);
+  border-bottom: 2px dashed color-mix(in srgb, $ink 30%, transparent);
+}
+
+.score {
+  font-family: $score;
+  font-size: 5rem;
+  line-height: 0.8;
+  small { font-size: 2rem; color: $muted-fg; margin-left: space(1); }
+}
+
+.tierLabel { @include pixel-label(9px); color: $muted-fg; margin-top: space(2); }
+
+.headline { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: space(2); }
+
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: space(4); @include tablet { grid-template-columns: 1fr; } }
+
+.listCard {
+  @include card;
+  padding: space(4) space(5);
+  h3 { @include pixel-label(9px); margin-bottom: space(2); }
+  &[data-kind='good'] h3 { color: $success; }
+  &[data-kind='fix'] h3 { color: var(--arcade-red-deep); }
+}
+
+.breakdown { display: grid; gap: space(4); }
+
+.section {
+  @include card;
+  padding: space(5);
+  header { display: flex; align-items: center; gap: space(3); }
+  h3 { font-weight: 700; font-size: 1.05rem; margin-right: auto; }
+  p { color: $muted-fg; line-height: 1.6; margin: space(3) 0; font-size: 0.92rem; }
+}
+
+.rating { font-family: $score; font-size: 2rem; line-height: 1; }
+
+// Segmented "health bar".
+.bar {
+  height: 12px;
+  margin-top: space(3);
+  border: 2px solid $ink;
+  background: $cream;
+  span {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, $red 0 8px, transparent 8px 10px);
+  }
+}
+
+%list {
+  list-style: none;
+  padding: 0;
+  margin: space(2) 0 0;
+  display: grid;
+  gap: space(1.5);
+  font-size: 0.9rem;
+  li { position: relative; padding-left: space(6); line-height: 1.5; }
+  li::before { position: absolute; left: 0; top: 0.2em; font-family: $pixel; font-size: 10px; }
+}
+.good { @extend %list; li::before { content: '+'; color: $success; } }
+.fix { @extend %list; li::before { content: '>'; color: var(--arcade-red-deep); } }
+
+.jump {
+  @include pixel-label(8px);
+  margin-top: space(3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $red;
+  cursor: pointer;
+  &:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.partial {
+  border: 2px solid $ink;
+  border-left-width: 6px;
+  border-left-color: var(--arcade-red-deep);
+  background: color-mix(in srgb, $red 8%, transparent);
+  padding: space(3) space(4);
+  font-size: 0.85rem;
+  ul { margin: space(1) 0 0 space(4); list-style: square; }
+}

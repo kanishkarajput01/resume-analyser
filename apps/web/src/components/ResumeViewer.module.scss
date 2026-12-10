@@ -1,0 +1,57 @@
+@use '../styles/tokens' as *;
+
+.viewer {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+  position: sticky;
+  top: space(24);
+  overflow: hidden;
+  @include tablet { position: static; height: 50vh; }
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+  padding: space(3);
+  border-bottom: 2px solid $ink;
+  background: $ink;
+
+  button {
+    @include pixel-label(8px);
+    padding: space(1.5) space(2.5);
+    border: 2px solid $cream;
+    background: $ink;
+    color: $cream;
+    cursor: pointer;
+    &:hover { background: $yellow; color: $ink; border-color: $yellow; }
+  }
+}
+
+.paper {
+  flex: 1;
+  overflow-y: auto;
+  padding: space(6) space(7);
+  white-space: pre-wrap;
+  font-family: $mono;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: $fg;
+  background: $cream;
+}
+
+.mark {
+  background: $highlight;
+  color: inherit;
+  padding: 1px 0;
+  box-shadow: 0 0 0 2px $highlight;
+  outline: 2px solid $ink;
+  animation: flash 1.2s ease-out;
+}
+
+@keyframes flash {
+  from { box-shadow: 0 0 0 6px $red; }
+  to { box-shadow: 0 0 0 2px $highlight; }
+}

@@ -1,0 +1,23 @@
+@use '../styles/tokens' as *;
+
+.grade {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: $pixel;
+  line-height: 1;
+  border: 2px solid $ink;
+  box-shadow: $shadow-sm;
+  color: $ink;
+
+  &[data-size='sm'] { width: 28px; height: 28px; font-size: 11px; }
+  &[data-size='md'] { width: 40px; height: 40px; font-size: 16px; }
+  &[data-size='lg'] { width: 76px; height: 76px; font-size: 34px; border-width: 3px; box-shadow: $shadow-lg; }
+
+  &[data-tier='S'] { background: var(--arcade-purple); color: $cream; }
+  &[data-tier='A'] { background: $yellow; }
+  &[data-tier='B'] { background: $green; }
+  &[data-tier='C'] { background: $blue; color: $cream; }
+  &[data-tier='D'] { background: var(--arcade-gray); color: $cream; }
+  &[data-tier='F'] { background: $red; color: $cream; }
+}

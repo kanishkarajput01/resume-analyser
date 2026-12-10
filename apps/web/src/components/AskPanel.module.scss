@@ -1,0 +1,122 @@
+@use '../styles/tokens' as *;
+
+.panel { display: flex; flex-direction: column; gap: space(4); }
+
+.form { display: flex; gap: space(3); input { height: 48px; } button { height: 48px; } }
+
+.hint { @include pixel-label(8px); color: $muted-fg; }
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2.5);
+  button { @include pixel-chip; padding: space(2) space(3); font-size: 0.85rem; font-weight: 500; }
+}
+
+.turn {
+  @include card;
+  padding: space(5);
+  border-left-width: 8px;
+  border-left-color: $red;
+  &[data-found='false'] { border-left-color: var(--arcade-gray); }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    font-weight: 700;
+    margin-bottom: space(3);
+    svg { width: 18px; color: $red; flex-shrink: 0; }
+  }
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: space(1.5);
+  font-family: $mono;
+  font-size: 0.8rem;
+  color: $muted-fg;
+  li { display: flex; align-items: center; gap: space(2); }
+  svg { width: 14px; height: 14px; color: $success; }
+  li:last-child svg { color: $red; }
+}
+
+.answer { line-height: 1.75; font-size: 0.95rem; }
+
+.cite {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin: 0 2px;
+  padding: 0 4px;
+  font-family: $pixel;
+  font-size: 8px;
+  vertical-align: 2px;
+  border: 2px solid $ink;
+  color: $ink;
+  background: $yellow;
+  cursor: pointer;
+  &:hover { background: $red; color: $cream; }
+}
+
+.notFound {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  color: $muted-fg;
+  svg { width: 18px; flex-shrink: 0; }
+}
+
+.meta { font-size: 0.78rem; color: $muted-fg; margin-top: space(2); em { font-family: $mono; font-style: normal; } }
+
+.error { color: $danger; font-size: 0.875rem; font-weight: 600; }
+
+.sources {
+  list-style: none;
+  padding: 0;
+  margin: space(4) 0 0;
+  display: grid;
+  gap: space(1);
+  border-top: 2px dashed color-mix(in srgb, $ink 30%, transparent);
+  padding-top: space(3);
+
+  button {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: start;
+    gap: space(2);
+    text-align: left;
+    background: none;
+    border: 2px solid transparent;
+    padding: space(1.5);
+    cursor: pointer;
+    &:hover { background: $cream; border-color: $ink; }
+  }
+}
+
+.num {
+  font-family: $pixel;
+  font-size: 8px;
+  color: $ink;
+  background: $yellow;
+  border: 2px solid $ink;
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+}
+
+.snippet {
+  font-size: 0.8rem;
+  color: $muted-fg;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: pre-wrap;
+}

@@ -1,0 +1,63 @@
+// SCSS design tokens. They read the same CSS variables as shadcn, so custom
+// components and shadcn primitives share one theme (retro arcade, see index.css).
+$bg: var(--background);
+$fg: var(--foreground);
+$card: var(--card);
+$muted: var(--muted);
+$muted-fg: var(--muted-foreground);
+$primary: var(--primary);
+$accent: var(--accent);
+$border: var(--border);
+$success: var(--success);
+$warning: var(--warning);
+$danger: var(--destructive);
+$highlight: var(--highlight);
+$radius: var(--radius);
+
+$ink: var(--arcade-ink);
+$cream: var(--arcade-cream);
+$cream-soft: var(--arcade-cream-soft);
+$red: var(--arcade-red);
+$yellow: var(--arcade-yellow);
+$green: var(--arcade-green);
+$blue: var(--arcade-blue);
+
+$space: 0.25rem;
+@function space($n) { @return $n * $space; }
+
+$mono: var(--font-code);
+$pixel: var(--font-pixel);
+$score: var(--font-score);
+
+$shadow-sm: var(--shadow-pixel-sm);
+$shadow: var(--shadow-pixel);
+$shadow-lg: var(--shadow-pixel-lg);
+
+@mixin card {
+  background: $card;
+  border: 2px solid $ink;
+  box-shadow: $shadow;
+}
+
+// Small all-caps pixel label, e.g. "01 · OVERALL".
+@mixin pixel-label($size: 9px) {
+  font-family: $pixel;
+  font-size: $size;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+// Square chip/button with an ink outline that "presses" on click.
+@mixin pixel-chip {
+  border: 2px solid $ink;
+  background: $cream;
+  color: $ink;
+  box-shadow: $shadow-sm;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.15s;
+  &:hover { background: $yellow; }
+  &:active { transform: translate(2px, 2px); box-shadow: none; }
+}
+
+@mixin tablet { @media (max-width: 900px) { @content; } }

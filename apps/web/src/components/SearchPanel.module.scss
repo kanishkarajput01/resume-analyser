@@ -1,0 +1,60 @@
+@use '../styles/tokens' as *;
+
+.panel { display: flex; flex-direction: column; gap: space(4); }
+
+.box { position: relative; input { padding-left: space(10); height: 48px; } }
+.icon { position: absolute; left: space(3.5); top: 50%; translate: 0 -50%; width: 18px; color: $ink; }
+
+.hint { @include pixel-label(8px); color: $muted-fg; }
+
+.examples {
+  @include pixel-label(8px);
+  color: $muted-fg;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2.5);
+  button { @include pixel-chip; @include pixel-label(8px); padding: space(1.5) space(2.5); }
+}
+
+.error { color: $danger; font-size: 0.875rem; font-weight: 600; }
+.none { @include pixel-label(9px); color: $muted-fg; }
+
+.results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: space(4);
+
+  button {
+    @include card;
+    width: 100%;
+    text-align: left;
+    padding: space(4);
+    cursor: pointer;
+    display: grid;
+    gap: space(2.5);
+    transition: transform 0.1s, box-shadow 0.1s;
+    &:hover { transform: translate(-2px, -2px); box-shadow: $shadow-lg; }
+    &:active { transform: translate(2px, 2px); box-shadow: none; }
+  }
+}
+
+.meta { display: flex; align-items: center; justify-content: space-between; gap: space(3); }
+
+.score {
+  width: 96px;
+  height: 12px;
+  border: 2px solid $ink;
+  background: $cream;
+  span { display: block; height: 100%; background: repeating-linear-gradient(90deg, $green 0 6px, transparent 6px 8px); }
+}
+
+.text {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: $fg;
+  mark { background: $highlight; color: inherit; padding: 0 1px; }
+}

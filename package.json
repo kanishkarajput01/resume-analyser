@@ -1,0 +1,26 @@
+{
+  "name": "resume-analyser",
+  "private": true,
+  "packageManager": "yarn@1.22.22",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "yarn workspace @ra/api dev & yarn workspace @ra/web dev",
+    "dev:mock": "MOCK_LLM=true yarn dev",
+    "lint": "eslint .",
+    "typecheck": "yarn workspaces run typecheck",
+    "test": "yarn workspace @ra/api test && yarn workspace @ra/web test",
+    "build": "yarn workspace @ra/web build && yarn workspace @ra/api build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

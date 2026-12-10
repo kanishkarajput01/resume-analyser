@@ -1,0 +1,47 @@
+@use './styles/tokens' as *;
+
+.app { min-height: 100vh; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: space(5);
+  padding: space(4) space(6);
+  background: $cream;
+  border-bottom: 3px solid $ink;
+  button:last-child { margin-left: auto; }
+}
+
+.brand {
+  font-family: $pixel;
+  font-size: 14px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: $ink;
+  cursor: pointer;
+  &:hover { color: $red; }
+}
+
+.meta { @include pixel-label(8px); color: $muted-fg; @include tablet { display: none; } }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: space(8);
+  padding: space(8) space(6);
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+  @include tablet { grid-template-columns: 1fr; padding: space(4); }
+}
+
+.tabs { min-width: 0; gap: space(6) !important; }
+.tabList { width: 100%; }
+// forceMount keeps Ask history and analysis progress alive across tab switches
+.tabContent[data-state='inactive'] { display: none; }
