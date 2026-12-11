@@ -54,7 +54,7 @@ function Scoreboard({ rating }: { rating: number }) {
   const tier = tierFor(rating)
   return (
     <div className={styles.scoreboard}>
-      <Grade rating={rating} size="lg" />
+      <Grade rating ={rating} size="lg" />
       <div>
         <p className={styles.score} aria-label={`Overall score ${rating * 10} out of 100`}>
           {score}<small>/100</small>
@@ -78,7 +78,7 @@ export function AnalysisPanel({
 }) {
   const { result, status } = state
   const analysed = sections.filter((s) => status[s.id] !== 'skipped')
-  const doneCount = analysed.filter((s) => status[s.id] === 'done' || status[s.id] === 'failed').length
+  const doneCount/ = analysed.filter((s) => status[s.id] === 'done' || status[s.id] === 'failed').length
 
   if (state.error) {
     return (
