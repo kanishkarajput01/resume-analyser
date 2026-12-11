@@ -78,7 +78,7 @@ export function AnalysisPanel({
 }) {
   const { result, status } = state
   const analysed = sections.filter((s) => status[s.id] !== 'skipped')
-  const doneCount/ = analysed.filter((s) => status[s.id] === 'done' || status[s.id] === 'failed').length
+  const doneCount = analysed.filter((s) => status[s.id] === 'done' || status[s.id] === 'failed').length
 
   if (state.error) {
     return (
